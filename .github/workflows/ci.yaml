@@ -1,5 +1,5 @@
 
-name: OrderFlow CI
+name: OrderFlow CI-CD
 
 on:
   push:
@@ -22,6 +22,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+
+  # ==========================================
+  # JOB 1: BUILD AND TEST
+  # ==========================================
   build-and-test:
     name: Build and Test OrderFlow
 
@@ -34,37 +38,26 @@ jobs:
     timeout-minutes: 20
 
     steps:
-      # 1. Checkout source code
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      # 2. Verify Java
       - name: Verify Java installation
         run: |
-          echo "Checking Java installation..."
           java -version
           javac -version
 
-      # 3. Verify Maven
       - name: Verify Maven installation
-        run: |
-          echo "Checking Maven installation..."
-          mvn -version
+        run: mvn -version
 
-      # 4. Build application and execute tests
       - name: Build and run tests
         working-directory: app
-        run: |
-          mvn --batch-mode clean verify
+        run: mvn --batch-mode clean verify
 
-      # 5. Verify generated JAR
-      - name: Verify application artifact
+      - name: Verify application JAR
         run: |
-          echo "Checking generated OrderFlow JAR..."
           test -f app/target/orderflow.jar
           ls -lh app/target/orderflow.jar
 
-      # 6. Upload JAR to GitHub Actions artifacts
       - name: Upload application JAR
         if: github.event_name == 'push'
         uses: actions/upload-artifact@v4
@@ -74,14 +67,78 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      # 7. Build summary
-      - name: CI summary
+  # ==========================================
+  # JOB 2: PUBLISH TO AWS S3
+  # ==========================================
+  deploy-to-s3:
+    name: Publish OrderFlow to S3
+
+    needs: build-and-test
+
+    if: github.event_name == 'push'
+
+    runs-on:
+      - self-hosted
+      - linux
+      - x64
+      - orderflow-runner
+
+    timeout-minutes: 15
+
+    permissions:
+      contents: read
+      id-token: write
+
+    env:
+      AWS_REGION: us-east-1
+      ARTIFACT_BUCKET: orderflow-artifacts-638614235431-us-east-1
+
+    steps:
+      - name: Download successful build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: orderflow-${{ github.sha }}
+          path: ./dist
+
+      - name: Verify downloaded JAR
+        run: |
+          test -f ./dist/orderflow.jar
+          ls -lh ./dist/orderflow.jar
+
+      - name: Configure AWS credentials using OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::638614235431:role/OrderFlow-GitHubActions-Role
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Verify AWS identity
+        run: |
+          aws sts get-caller-identity
+
+      - name: Upload versioned JAR to S3
+        run: |
+          aws s3 cp ./dist/orderflow.jar \
+            s3://${ARTIFACT_BUCKET}/releases/${GITHUB_SHA}/orderflow.jar
+
+      - name: Update latest JAR
+        run: |
+          aws s3 cp ./dist/orderflow.jar \
+            s3://${ARTIFACT_BUCKET}/latest/orderflow.jar
+
+      - name: Verify S3 uploads
+        run: |
+          aws s3 ls \
+            s3://${ARTIFACT_BUCKET}/releases/${GITHUB_SHA}/
+
+          aws s3 ls \
+            s3://${ARTIFACT_BUCKET}/latest/
+
+      - name: CD summary
         if: success()
         run: |
-          echo "## OrderFlow CI - SUCCESS" >> "$GITHUB_STEP_SUMMARY"
+          echo "## OrderFlow CD - SUCCESS" >> "$GITHUB_STEP_SUMMARY"
           echo "- Branch: ${GITHUB_REF_NAME}" >> "$GITHUB_STEP_SUMMARY"
           echo "- Commit: ${GITHUB_SHA}" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Java: 17" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Maven build: Successful" >> "$GITHUB_STEP_SUMMARY"
-          echo "- JUnit tests: Passed" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Artifact: orderflow.jar" >> "$GITHUB_STEP_SUMMARY"
+          echo "- S3 bucket: ${ARTIFACT_BUCKET}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Versioned artifact: releases/${GITHUB_SHA}/orderflow.jar" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Latest artifact: latest/orderflow.jar" >> "$GITHUB_STEP_SUMMARY"
