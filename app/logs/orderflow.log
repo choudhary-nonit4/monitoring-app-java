@@ -1,0 +1,72 @@
+2026-12-14T17:23:12.414+05:30  INFO 4384 --- [OrderFlow] [main] c.i.orderflow.OrderFlowApplication       : Starting OrderFlowApplication v1.0.0 using Java 17.0.21.1 with PID 4384 (C:\Users\Nonit Choudhary\Documents\new-traffic-app\app\target\orderflow.jar started by Nonit Choudhary in C:\Users\Nonit Choudhary\Documents\new-traffic-app\app)
+2026-12-14T17:23:12.417+05:30  INFO 4384 --- [OrderFlow] [main] c.i.orderflow.OrderFlowApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-12-14T17:23:13.612+05:30  INFO 4384 --- [OrderFlow] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-14T17:23:13.633+05:30  INFO 4384 --- [OrderFlow] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-14T17:23:13.633+05:30  INFO 4384 --- [OrderFlow] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.39]
+2026-12-14T17:23:13.660+05:30  INFO 4384 --- [OrderFlow] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-14T17:23:13.660+05:30  INFO 4384 --- [OrderFlow] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1174 ms
+2026-12-14T17:23:14.597+05:30  INFO 4384 --- [OrderFlow] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-14T17:23:14.678+05:30  INFO 4384 --- [OrderFlow] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-12-14T17:23:14.695+05:30  INFO 4384 --- [OrderFlow] [main] c.i.orderflow.OrderFlowApplication       : Started OrderFlowApplication in 2.836 seconds (process running for 3.226)
+2026-12-14T17:23:14.801+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.EmfPublisher     : EMF metrics published to .\logs\emf.log
+2026-12-14T17:23:14.807+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:23:14.925+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=dda9eda4-5f0c-4256-b0f5-50f9282d4d02 responseTimeMs=116
+2026-12-14T17:23:25.006+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:23:25.150+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=909dfcd2-fb9d-423c-ab7e-fbb751fa4b8a responseTimeMs=143
+2026-12-14T17:23:35.217+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:23:35.455+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=6a1d74dc-387b-4ff0-8c92-e7700cf66339 responseTimeMs=234
+2026-12-14T17:23:39.651+05:30  INFO 4384 --- [OrderFlow] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-14T17:23:39.651+05:30  INFO 4384 --- [OrderFlow] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-14T17:23:39.651+05:30  INFO 4384 --- [OrderFlow] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-14T17:23:45.548+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:23:45.620+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=c6681b63-6743-4aa3-9c01-9887fc21df8d responseTimeMs=67
+2026-12-14T17:23:55.709+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:23:55.863+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=7d31cf8f-846e-4930-9bbc-ff13b1a7ff42 responseTimeMs=150
+2026-12-14T17:24:05.975+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:24:06.248+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=734702d1-0e5d-4217-a581-977715b67ffc responseTimeMs=272
+2026-12-14T17:24:06.602+05:30  INFO 4384 --- [OrderFlow] [http-nio-8080-exec-2] com.impronics.orderflow.OrderService     : Order processed successfully orderId=29f88d95-0c10-4952-a8e0-4bcbb153143b responseTimeMs=220
+2026-12-14T17:24:14.705+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.EmfPublisher     : EMF metrics published to .\logs\emf.log
+2026-12-14T17:24:16.339+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:24:16.520+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=fd1722cc-f725-4b5e-b4d3-ae0ab4d7558e responseTimeMs=179
+2026-12-14T17:24:19.771+05:30  WARN 4384 --- [OrderFlow] [http-nio-8080-exec-3] com.impronics.orderflow.OrderService     : Order processing failed orderId=8d495da0-c75d-4ca7-8d4e-c4ffc4f9cfc0 responseTimeMs=289
+2026-12-14T17:24:26.617+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:24:26.924+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=237d8cea-e65e-4877-b6db-fb85748a37a7 responseTimeMs=301
+2026-12-14T17:24:36.982+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:24:37.083+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=4a0498cc-bd62-4083-b01b-867d3f46e778 responseTimeMs=98
+2026-12-14T17:24:47.174+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:24:47.263+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=936ff775-4e0a-44e4-b284-bcaa14116b9d responseTimeMs=87
+2026-12-14T17:24:57.357+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:24:57.513+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=44eb3d24-429f-413d-ab5e-68515d167ee3 responseTimeMs=154
+2026-12-14T17:25:03.410+05:30  INFO 4384 --- [OrderFlow] [http-nio-8080-exec-6] com.impronics.orderflow.OrderSimulator   : Order simulator paused
+2026-12-14T17:25:14.694+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.EmfPublisher     : EMF metrics published to .\logs\emf.log
+2026-12-14T17:25:14.887+05:30  INFO 4384 --- [OrderFlow] [http-nio-8080-exec-8] com.impronics.orderflow.OrderSimulator   : Order simulator resumed
+2026-12-14T17:25:15.658+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:25:15.880+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=6d12c4ce-7154-476b-a9a3-55e069d2b937 responseTimeMs=220
+2026-12-14T17:25:25.935+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:25:26.224+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=205624bc-b2a9-4383-9039-7caf76fea7e9 responseTimeMs=286
+2026-12-14T17:25:36.299+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:25:36.552+05:30  WARN 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processing failed orderId=50bd06a0-d76d-4586-8f2e-4025349f7e39 responseTimeMs=252
+2026-12-14T17:25:46.647+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:25:46.822+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=f428f5f0-8d33-4ead-85e6-3200073432f1 responseTimeMs=172
+2026-12-14T17:25:56.892+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:25:57.092+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=0f0a95d6-fee1-40cd-92b3-94dcf61ef19c responseTimeMs=198
+2026-12-14T17:26:07.200+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:26:07.507+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=176f40a8-adf0-4f8e-af5d-68266bc8ada7 responseTimeMs=304
+2026-12-14T17:26:14.708+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.EmfPublisher     : EMF metrics published to .\logs\emf.log
+2026-12-14T17:26:17.609+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:26:17.695+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=bb3384b7-10c0-4798-864a-1d36a47f635c responseTimeMs=84
+2026-12-14T17:26:27.771+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:26:28.048+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=ed940eba-e49f-4986-8611-bfe6bfa5d165 responseTimeMs=275
+2026-12-14T17:26:38.138+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:26:38.440+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=d01cb7ec-8223-4550-afa9-179e977d9e5d responseTimeMs=299
+2026-12-14T17:26:48.534+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:26:48.747+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=3c805d1c-b42f-47ac-b67a-86ae8ca00765 responseTimeMs=210
+2026-12-14T17:26:58.850+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:26:58.991+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=cc65824e-be03-468f-9780-f0793533143a responseTimeMs=138
+2026-12-14T17:27:09.058+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:27:09.190+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=1fe87c15-3bd6-43e1-9cc8-7d7580142b1b responseTimeMs=128
+2026-12-14T17:27:14.704+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.EmfPublisher     : EMF metrics published to .\logs\emf.log
+2026-12-14T17:27:19.275+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderSimulator   : Simulator generating a new order
+2026-12-14T17:27:19.500+05:30  INFO 4384 --- [OrderFlow] [scheduling-1] com.impronics.orderflow.OrderService     : Order processed successfully orderId=7cb44871-023c-44f1-b98b-e6d6806bf217 responseTimeMs=223
+2026-12-14T17:27:24.716+05:30  INFO 4384 --- [OrderFlow] [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-14T17:27:24.849+05:30  INFO 4384 --- [OrderFlow] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
