@@ -12,8 +12,14 @@ on:
       - develop
       - master
 
+  workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: orderflow-ci-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build-and-test:
@@ -23,30 +29,42 @@ jobs:
       - self-hosted
       - linux
       - x64
-      - astroai-runner
+      - orderflow-runner
+
+    timeout-minutes: 20
 
     steps:
+      # 1. Checkout source code
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
+      # 2. Verify Java
       - name: Verify Java installation
         run: |
-          echo "Checking Java..."
+          echo "Checking Java installation..."
           java -version
           javac -version
 
+      # 3. Verify Maven
       - name: Verify Maven installation
-        run: mvn -version
+        run: |
+          echo "Checking Maven installation..."
+          mvn -version
 
+      # 4. Build application and execute tests
       - name: Build and run tests
         working-directory: app
-        run: mvn --batch-mode clean verify
-
-      - name: Verify generated JAR
         run: |
+          mvn --batch-mode clean verify
+
+      # 5. Verify generated JAR
+      - name: Verify application artifact
+        run: |
+          echo "Checking generated OrderFlow JAR..."
           test -f app/target/orderflow.jar
           ls -lh app/target/orderflow.jar
 
+      # 6. Upload JAR to GitHub Actions artifacts
       - name: Upload application JAR
         if: github.event_name == 'push'
         uses: actions/upload-artifact@v4
@@ -55,3 +73,15 @@ jobs:
           path: app/target/orderflow.jar
           if-no-files-found: error
           retention-days: 7
+
+      # 7. Build summary
+      - name: CI summary
+        if: success()
+        run: |
+          echo "## OrderFlow CI - SUCCESS" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Branch: ${GITHUB_REF_NAME}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Commit: ${GITHUB_SHA}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Java: 17" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Maven build: Successful" >> "$GITHUB_STEP_SUMMARY"
+          echo "- JUnit tests: Passed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Artifact: orderflow.jar" >> "$GITHUB_STEP_SUMMARY"
