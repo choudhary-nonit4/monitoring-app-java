@@ -94,74 +94,77 @@ jobs:
       ARTIFACT_BUCKET: orderflow-artifacts-638614235431-us-east-1
 
     steps:
+      # Download artifact from successful CI job
       - name: Download successful build artifact
         uses: actions/download-artifact@v4
         with:
           name: orderflow-${{ github.sha }}
           path: ./dist
 
+      # Verify downloaded artifact
       - name: Verify downloaded JAR
         run: |
           test -f ./dist/orderflow.jar
           ls -lh ./dist/orderflow.jar
 
+      # Inspect actual GitHub OIDC claims
       - name: Inspect GitHub OIDC claims
         shell: bash
         run: |
-          node <<'NODE'
-          const url = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
-          url.searchParams.set("audience", "sts.amazonaws.com");
+          set -e
 
-          const response = await fetch(url, {
-            headers: {
-              Authorization: `Bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}`
-            }
-          });
+          echo "Requesting GitHub OIDC token..."
 
-          if (!response.ok) {
-            throw new Error(`OIDC request failed: ${response.status}`);
-          }
+          RESPONSE=$(curl -fsS \
+            -H "Authorization: Bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=sts.amazonaws.com")
 
-          const result = await response.json();
-          const payload = JSON.parse(
-            Buffer.from(result.value.split(".")[1], "base64url").toString()
-          );
+          echo "Decoding selected OIDC claims..."
 
-          for (const key of [
-            "iss",
-            "aud",
-            "sub",
-            "repository",
-            "repository_id",
-            "repository_owner",
-            "repository_owner_id",
-            "ref",
-            "event_name"
-          ]) {
-            console.log(`${key}: ${JSON.stringify(payload[key])}`);
-          }
-          NODE
+          TOKEN=$(echo "$RESPONSE" | jq -r '.value')
 
+          echo "$TOKEN" | jq -R '
+            split(".")[1]
+            | @base64d
+            | fromjson
+            | {
+                iss,
+                aud,
+                sub,
+                repository,
+                repository_id,
+                repository_owner,
+                repository_owner_id,
+                ref,
+                event_name
+              }
+          '
+
+      # Authenticate with AWS through GitHub OIDC
       - name: Configure AWS credentials using OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::638614235431:role/OrderFlow-GitHubActions-Role
           aws-region: ${{ env.AWS_REGION }}
 
+      # Verify AWS identity
       - name: Verify AWS identity
         run: |
           aws sts get-caller-identity
 
+      # Upload immutable versioned artifact
       - name: Upload versioned JAR to S3
         run: |
           aws s3 cp ./dist/orderflow.jar \
             s3://${ARTIFACT_BUCKET}/releases/${GITHUB_SHA}/orderflow.jar
 
+      # Update latest artifact
       - name: Update latest JAR
         run: |
           aws s3 cp ./dist/orderflow.jar \
             s3://${ARTIFACT_BUCKET}/latest/orderflow.jar
 
+      # Verify S3 uploads
       - name: Verify S3 uploads
         run: |
           aws s3 ls \
@@ -170,6 +173,7 @@ jobs:
           aws s3 ls \
             s3://${ARTIFACT_BUCKET}/latest/
 
+      # CD summary
       - name: CD summary
         if: success()
         run: |
