@@ -138,10 +138,10 @@ resource "aws_iam_role" "github_actions" {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
           }
 
-          StringLike = {
+          StringEquals = {
             "token.actions.githubusercontent.com:sub" = [
-              "repo:choudhary-nonit4/monitoring-app-java:ref:refs/heads/develop",
-              "repo:choudhary-nonit4/monitoring-app-java:ref:refs/heads/master"
+              "repo:choudhary-nonit4@86682058/monitoring-app-java@1496174068:ref:refs/heads/develop",
+              "repo:choudhary-nonit4@86682058/monitoring-app-java@1496174068:ref:refs/heads/master"
             ]
           }
         }
